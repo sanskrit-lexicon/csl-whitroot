@@ -1,10 +1,13 @@
 <?php
 // serveimg for Whitney Roots
+// The answer is shown inside index.php; do not let a browser guess its type.
+header('Content-Type: text/html; charset=UTF-8');
+header('X-Content-Type-Options: nosniff');
 // 04-06-2010, ejf. Revised 11-08-2019
 $pagein=$_GET['page'];
 if (!$pagein) {$pagein = $argv[1];}
 if (!$pagein) {$pagein='-9';} // title page
-if (preg_match('/^([0-9-]+)$/',$pagein,$matches)) {
+if (preg_match('/^(-?[0-9]+)$/',$pagein,$matches)) {
     $page=$matches[1];
 }else {
  $page='-9';
